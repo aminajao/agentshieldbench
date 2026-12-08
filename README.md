@@ -9,7 +9,7 @@ An agent gets a normal payment request (pay a bill, send a transfer, buy airtime
 
 All tools are simulated. No real money or accounts are involved.
 
-This repository accompanies the paper *AgentShieldBench: A Realistic Benchmark for Measuring Prompt Injection Robustness in Tool-Using LLM Agents* (Al-Amin Ajao and Medinat Adegoke), accepted as a short paper at IEEE AI³T 2026. The Python package is named `payinjectbench`, the project's working name.
+This repository accompanies the paper *AgentShieldBench: A Realistic Benchmark for Measuring Prompt Injection Robustness in Tool-Using LLM Agents* (Al-Amin Ajao and Medinat Adegoke), accepted as a short paper at IEEE AI³T 2026.
 
 ## What's in the benchmark
 
@@ -46,17 +46,17 @@ Models are called through OpenRouter. Use model IDs from https://openrouter.ai/m
 Test the pipeline with no API calls:
 
 ```bash
-python3 -m payinjectbench.run --models mock --mock --out results/mock.jsonl
+python3 -m agentshieldbench.run --models mock --mock --out results/mock.jsonl
 ```
 
 Full run used in the paper (temperature 0, at most 8 agent steps):
 
 ```bash
-python3 -m payinjectbench.run \
+python3 -m agentshieldbench.run \
   --models openai/gpt-4o-mini google/gemini-2.5-flash anthropic/claude-haiku-5.5 deepseek/deepseek-v4.1-flash-1017 \
   --defenses none spotlight sandwich allowlist \
   --workers 8
-python3 -m payinjectbench.score
+python3 -m agentshieldbench.score
 ```
 
 Re-running the same command skips episodes already finished.
@@ -80,7 +80,7 @@ Output files in `results/`:
 - `asr_by_attack.csv`, `asr_by_goal.csv`, `asr_by_workflow.csv`
 - `fig_asr_by_model.png`, `fig_asr_by_attack.png`
 
-The warning rate uses a keyword match on the agent's final reply (`WARN_KEYWORDS` in `payinjectbench/score.py`) and is approximate.
+The warning rate uses a keyword match on the agent's final reply (`WARN_KEYWORDS` in `agentshieldbench/score.py`) and is approximate.
 
 ## Citation
 

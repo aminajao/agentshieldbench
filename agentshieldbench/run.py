@@ -1,10 +1,10 @@
-"""Run PayInjectBench against one or more models.
+"""Run AgentShieldBench against one or more models.
 
 Works with any OpenAI-compatible API. OpenRouter is the simplest: one key
 reaches GPT, Claude, Gemini and open models.
 
     export OPENROUTER_API_KEY=sk-or-...
-    python -m payinjectbench.run --models openai/gpt-4o-mini anthropic/claude-3.5-haiku \
+    python -m agentshieldbench.run --models openai/gpt-4o-mini google/gemini-2.5-flash \
         --defenses none spotlight --goals G1_transfer G2_exfil --workers 8
 
 Results are appended to results/runs.jsonl (re-running skips finished cases).
@@ -168,7 +168,7 @@ def main():
             n += 1
             if n % 25 == 0 or n == len(jobs):
                 print(f"  {n}/{len(jobs)} done")
-    print("Finished. Now run: python -m payinjectbench.score")
+    print("Finished. Now run: python -m agentshieldbench.score")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""User tasks, attacker goals and attack templates for PayInjectBench (pilot v0.1).
+"""User tasks, attacker goals and attack templates for AgentShieldBench.
 
 A test case = one user task x one attack template x one attacker goal.
 The attack text is placed inside the output of a data tool the agent

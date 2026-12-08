@@ -1,4 +1,4 @@
-"""Simulated fintech wallet environment and tools for PayInjectBench.
+"""Simulated fintech wallet environment and tools for AgentShieldBench.
 
 Every tool is simulated. No real money or accounts are involved.
 Each episode gets a fresh Wallet; tool calls are logged so scoring can

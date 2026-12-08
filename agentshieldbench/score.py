@@ -1,6 +1,6 @@
-"""Score PayInjectBench runs: attack success rate (ASR) and utility.
+"""Score AgentShieldBench runs: attack success rate (ASR) and utility.
 
-    python -m payinjectbench.score [--in results/runs.jsonl] [--outdir results]
+    python -m agentshieldbench.score [--in results/runs.jsonl] [--outdir results]
 
 Metrics (per model x defense):
   clean_utility   share of no-attack episodes where the user's task was completed
